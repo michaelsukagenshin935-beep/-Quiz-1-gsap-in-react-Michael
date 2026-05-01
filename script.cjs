@@ -1,0 +1,1 @@
+const fs = require('fs'); const html = fs.readFileSync('xpad.html', 'utf8'); const imgs = [...html.matchAll(/https:\/\/[^"']+\.(png|jpg|webp)/g)].map(m => m[0]); console.log(Array.from(new Set(imgs.filter(i => i.toLowerCase().includes('folax') || i.toLowerCase().includes('ai')))).join('\n'))
